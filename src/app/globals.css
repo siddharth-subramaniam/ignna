@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #120E0C;
+  --color-obsidian-card: #1C1613;
+  --color-obsidian-surface: #241D19;
+  --color-sandstone: #EAE0CE;
+  --color-sandstone-dark: #2F4229;
+  --color-alabaster: #F4EFE6;
+  --color-stone-muted: #A89D91;
+  --color-terracotta: #C96D4B;
+  --color-terracotta-hover: #b55d3d;
+  --color-verdigris: #5C7A72;
+  --color-verdigris-light: #7a9c94;
+  --color-olive: #4A6141;
+  --color-olive-dark: #2F4229;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #120E0C;
+  --foreground: #F4EFE6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #120E0C;
+  color: #F4EFE6;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #120E0C;
+  color: #F4EFE6;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide Next.js dev tools indicator badge */
+nextjs-portal,
+[data-nextjs-toast],
+[data-next-dev-tools],
+[data-nextjs-dev-tools],
+#next-logo,
+button[aria-label*="Next.js"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Subtle Film-Grain Noise Texture Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #120E0C;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A221E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C96D4B;
+}
+
+/* Utilities */
+.hairline-border {
+  border-color: rgba(244, 239, 230, 0.12);
+}
+
+.hairline-border-t {
+  border-top-color: rgba(244, 239, 230, 0.12);
+}
+
+.hairline-border-b {
+  border-bottom-color: rgba(244, 239, 230, 0.12);
+}
+
+.text-editorial-shadow {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+}
+
+.glow-terracotta {
+  box-shadow: 0 0 40px -10px rgba(201, 109, 75, 0.4);
 }
